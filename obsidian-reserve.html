@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obsidian Reserve — Entrepreneur's Launchpad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+<style>
+  :root{
+    --bg:#131313;
+    --bg-deep:#0e0e0e;
+    --ink:#e2e2e2;
+    --ink-dim:#cfc4c5;
+    --ink-faint:#988e90;
+    --line:#4c4546;
+    --panel:#1b1b1b;
+    --gold:#e7c98f;
+    --emerald:#34d399;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'EB Garamond', Georgia, serif;}
+  a{color:inherit;}
+  .msym{font-family:'Material Symbols Outlined'; font-variation-settings:'FILL' 0,'wght' 250,'GRAD' 0,'opsz' 24; font-size:22px; line-height:1; vertical-align:middle;}
+
+  /* ---------- ambient bg ---------- */
+  .ambient-glow{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(600px 400px at 15% 0%, rgba(231,201,143,0.06), transparent 60%),
+      radial-gradient(700px 500px at 85% 10%, rgba(226,226,226,0.05), transparent 60%);
+  }
+
+  /* ---------- glass card ---------- */
+  .glass-card{
+    background:rgba(42,42,42,0.35);
+    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    border:1px solid rgba(226,226,226,0.12);
+    position:relative;
+    transition:transform .4s cubic-bezier(.16,1,.3,1), border-color .4s ease, box-shadow .4s ease;
+  }
+  .glass-card:hover{ border-color:rgba(226,226,226,0.28); }
+  .glow-badge{ box-shadow:0 0 40px rgba(198,198,198,0.2); animation:pulseGlow 3s ease-in-out infinite alternate; }
+  @keyframes pulseGlow{ 0%{box-shadow:0 0 20px rgba(198,198,198,.1);} 100%{box-shadow:0 0 45px rgba(226,226,226,.3);} }
+
+  .btn-primary{
+    background:var(--ink); color:#000; border:none; cursor:pointer;
+    transition:all .3s cubic-bezier(.16,1,.3,1); position:relative; overflow:hidden;
+    padding:16px 40px; border-radius:2px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; font-weight:600;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 30px rgba(255,255,255,.2); }
+  .btn-primary:disabled{ opacity:.4; cursor:not-allowed; transform:none; box-shadow:none; }
+  .btn-secondary{
+    border:1px solid rgba(226,226,226,.3); color:var(--ink); background:transparent; cursor:pointer;
+    transition:all .3s cubic-bezier(.16,1,.3,1);
+    padding:16px 40px; border-radius:2px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; font-weight:600;
+  }
+  .btn-secondary:hover{ background:rgba(226,226,226,.12); border-color:rgba(226,226,226,.7); }
+  .btn-ghost{ background:#1f1f1f; border:1px solid rgba(226,226,226,.3); color:var(--ink); cursor:pointer; transition:all .25s ease; }
+  .btn-ghost:hover{ background:#2a2a2a; border-color:var(--ink); }
+
+  /* ---------- header ---------- */
+  header{ position:sticky; top:0; z-index:40; width:100%; border-bottom:1px solid rgba(226,226,226,.1); background:rgba(19,19,19,.8); backdrop-filter:blur(24px); }
+  .header-inner{ max-width:1280px; margin:0 auto; padding:0 24px; height:80px; display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:12px; cursor:pointer; }
+  .brand-icon{ width:36px; height:36px; border-radius:50%; border:1px solid rgba(226,226,226,.3); display:flex; align-items:center; justify-content:center; transition:all .25s ease; }
+  .brand:hover .brand-icon{ border-color:var(--ink); transform:scale(1.05); }
+  .brand-title{ font-size:17px; letter-spacing:.05em; font-weight:500; display:block; line-height:1; }
+  .brand-sub{ font-size:9px; letter-spacing:.25em; color:var(--ink-faint); text-transform:uppercase; display:block; margin-top:5px; }
+  nav.mainnav{ display:flex; align-items:center; gap:4px; background:rgba(255,255,255,.03); padding:4px; border-radius:10px; border:1px solid rgba(226,226,226,.1); }
+  nav.mainnav button{ display:flex; align-items:center; gap:8px; padding:9px 16px; border-radius:8px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; background:none; border:none; color:var(--ink-dim); cursor:pointer; transition:all .2s ease; font-family:inherit; font-weight:500; }
+  nav.mainnav button:hover{ color:var(--ink); background:rgba(255,255,255,.05); }
+  nav.mainnav button.active{ background:var(--ink); color:var(--bg); font-weight:700; }
+  .header-right{ display:flex; align-items:center; gap:12px; }
+  .status-pill{ display:flex; align-items:center; gap:8px; padding:7px 14px; border-radius:99px; border:1px solid rgba(226,226,226,.2); background:var(--panel); font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-dim); }
+  .status-dot{ width:7px; height:7px; border-radius:50%; background:var(--emerald); animation:pulse 2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.4;} }
+  .concierge-btn{ display:flex; align-items:center; gap:8px; padding:10px 16px; border-radius:2px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; cursor:pointer; }
+  .mobilenav{ display:none; }
+
+  @media (max-width:900px){
+    nav.mainnav{ display:none; }
+    .status-pill{ display:none; }
+    .mobilenav{ display:flex; align-items:center; justify-content:space-around; border-top:1px solid rgba(226,226,226,.1); padding:10px 0; }
+    .mobilenav button{ background:none; border:none; color:var(--ink-faint); display:flex; flex-direction:column; align-items:center; gap:3px; font-size:9px; letter-spacing:.1em; text-transform:uppercase; font-family:inherit; cursor:pointer; }
+    .mobilenav button.active{ color:var(--ink); }
+  }
+
+  /* ---------- views ---------- */
+  .view{ display:none; }
+  .view.active{ display:block; animation:fadeUp .5s cubic-bezier(.16,1,.3,1); }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+  .wrap{ max-width:1280px; margin:0 auto; padding:0 24px; }
+
+  /* ---------- calibration screen ---------- */
+  #view-calibration .stage{ min-height:calc(100vh - 80px); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:70px 24px; text-align:center; position:relative; z-index:1;}
+  .badge-circle{ width:96px; height:96px; border-radius:50%; border:1px solid rgba(76,69,70,.4); display:flex; align-items:center; justify-content:center; margin-bottom:36px; background:rgba(27,27,27,.5); backdrop-filter:blur(6px); }
+  .badge-circle .msym{ font-size:38px; }
+  h1.hero{ font-size:clamp(40px,7vw,76px); margin:0 0 22px; font-weight:500; letter-spacing:-0.01em; }
+  .hero-sub{ font-size:clamp(15px,2vw,18px); color:var(--ink-dim); max-width:640px; margin:0 auto; line-height:1.7; font-weight:300; }
+  .bento{ width:100%; max-width:920px; display:grid; grid-template-columns:repeat(12,1fr); gap:28px; margin:64px 0; text-align:left; }
+  .bento .card-milestone{ grid-column:span 7; border-radius:14px; padding:34px; display:flex; flex-direction:column; }
+  .bento .card-welcome{ grid-column:span 5; border-radius:14px; padding:34px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  @media (max-width:820px){ .bento .card-milestone, .bento .card-welcome{ grid-column:span 12; } }
+  .eyebrow{ font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint); font-weight:700; margin-bottom:14px; display:block; }
+  .card-milestone h3, .card-welcome h4{ font-size:28px; margin:0 0 14px; font-weight:500; }
+  .card-milestone p, .card-welcome p{ font-size:14px; color:var(--ink-dim); line-height:1.7; }
+  .divider{ height:1px; background:linear-gradient(90deg, rgba(76,69,70,.6), transparent); margin:22px 0; }
+  .milestone-foot{ display:flex; align-items:center; justify-content:space-between; }
+  .time-tag{ display:flex; align-items:center; gap:8px; color:var(--ink-dim); font-size:13px; }
+  .time-tag .msym{ font-size:17px; }
+  .link-arrow{ display:flex; align-items:center; gap:6px; background:none; border:none; color:var(--ink); font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:600; cursor:pointer; font-family:inherit; }
+  .link-arrow:hover span.arrow{ transform:translateX(3px); }
+  .arrow{ transition:transform .2s ease; display:inline-block; }
+  .action-row{ display:flex; gap:22px; flex-wrap:wrap; justify-content:center; }
+
+  /* ---------- section headers ---------- */
+  .section-head{ display:flex; flex-direction:column; gap:6px; border-bottom:1px solid rgba(226,226,226,.1); padding:44px 0 30px; }
+  .section-head-row{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px; }
+  .section-head h1{ font-size:clamp(30px,4vw,44px); margin:2px 0 0; font-weight:500; }
+  .section-head .lede{ font-size:14px; color:var(--ink-dim); max-width:600px; margin-top:8px; font-weight:300; line-height:1.6; }
+
+  /* ---------- dashboard metrics ---------- */
+  .metrics-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin:34px 0; }
+  @media (max-width:900px){ .metrics-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .metrics-grid{ grid-template-columns:1fr; } }
+  .metric-card{ border-radius:14px; padding:24px; }
+  .metric-top{ display:flex; justify-content:space-between; align-items:flex-start; }
+  .metric-label{ font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); font-weight:700; }
+  .metric-val{ font-size:30px; margin-top:14px; font-weight:500; }
+  .metric-delta{ font-size:12px; margin-top:10px; }
+  .up{ color:var(--emerald); } .warn{ color:var(--gold); } .neu{ color:var(--ink-dim); }
+
+  .two-col{ display:grid; grid-template-columns:1.1fr 1fr; gap:30px; margin:40px 0; align-items:start; }
+  @media (max-width:980px){ .two-col{ grid-template-columns:1fr; } }
+
+  .milestone-row{ border-radius:12px; padding:20px 22px; display:flex; align-items:center; gap:18px; cursor:pointer; margin-bottom:14px; }
+  .m-status{ width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:16px; }
+  .m-status.completed{ background:rgba(52,211,153,.15); color:var(--emerald); border:1px solid rgba(52,211,153,.35); }
+  .m-status.active{ background:rgba(231,201,143,.15); color:var(--gold); border:1px solid rgba(231,201,143,.35); }
+  .m-status.locked{ background:rgba(255,255,255,.04); color:var(--ink-faint); border:1px solid rgba(226,226,226,.12); }
+  .m-body{ flex:1; }
+  .m-body .mtitle{ font-size:15px; font-weight:500; }
+  .m-body .mphase{ font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); margin-top:2px; }
+  .m-progress-bar{ height:4px; border-radius:4px; background:rgba(255,255,255,.08); margin-top:10px; overflow:hidden; }
+  .m-progress-fill{ height:100%; background:linear-gradient(90deg,var(--gold),var(--ink)); transition:width .6s ease; }
+  .m-pct{ font-size:12px; color:var(--ink-dim); width:40px; text-align:right; flex-shrink:0; }
+
+  form.tester{ display:grid; gap:14px; }
+  .field label{ display:block; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); font-weight:700; margin-bottom:7px; }
+  .field input, .field textarea{ width:100%; background:var(--panel); border:1px solid rgba(76,69,70,.5); border-radius:6px; padding:11px 13px; color:var(--ink); font-size:13px; font-family:inherit; outline:none; transition:border-color .2s ease; }
+  .field input:focus, .field textarea:focus{ border-color:var(--ink); }
+  .field textarea{ resize:vertical; min-height:64px; }
+  .result-box{ border-radius:12px; padding:24px; margin-top:22px; }
+  .score-ring{ display:flex; align-items:center; gap:18px; margin-bottom:18px; }
+  .score-num{ font-size:44px; font-weight:500; font-family:'EB Garamond', serif; }
+  .verdict{ font-size:13px; color:var(--ink-dim); line-height:1.5; }
+  .result-list{ margin:14px 0; padding:0; list-style:none; }
+  .result-list li{ font-size:12.5px; color:var(--ink-dim); padding:6px 0 6px 20px; position:relative; line-height:1.5; }
+  .result-list li::before{ content:'—'; position:absolute; left:0; color:var(--ink-faint); }
+  .result-list.strengths li::before{ content:'+'; color:var(--emerald); }
+  .result-list.risks li::before{ content:'!'; color:var(--gold); }
+
+  /* cap table calc */
+  .calc-grid{ display:grid; gap:18px; }
+  .range-row{ display:flex; justify-content:space-between; font-size:12px; color:var(--ink-dim); margin-bottom:6px; }
+  input[type=range]{ width:100%; accent-color:var(--gold); }
+  .pie-legend{ display:flex; flex-direction:column; gap:10px; margin-top:18px; }
+  .pie-legend-row{ display:flex; align-items:center; justify-content:space-between; font-size:12.5px; }
+  .swatch{ width:10px; height:10px; border-radius:2px; display:inline-block; margin-right:8px; }
+
+  /* ---------- vault ---------- */
+  .filter-row{ display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; margin:28px 0; }
+  .cat-tabs{ display:flex; gap:6px; flex-wrap:wrap; }
+  .cat-tabs button{ padding:9px 16px; border-radius:8px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; font-family:inherit; border:1px solid rgba(76,69,70,.4); background:rgba(27,27,27,.6); color:var(--ink-dim); transition:all .2s ease; }
+  .cat-tabs button.active{ background:var(--ink); color:var(--bg); font-weight:700; border-color:var(--ink); }
+  .search-box{ display:flex; align-items:center; gap:8px; background:var(--panel); border:1px solid rgba(76,69,70,.5); border-radius:8px; padding:9px 14px; min-width:240px; }
+  .search-box input{ background:none; border:none; outline:none; color:var(--ink); font-size:12.5px; font-family:inherit; flex:1; }
+  .search-box .msym{ font-size:17px; color:var(--ink-faint); }
+
+  .vault-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:26px; margin-bottom:50px; }
+  @media (max-width:820px){ .vault-grid{ grid-template-columns:1fr; } }
+  .pb-card{ border-radius:14px; padding:28px; cursor:pointer; display:flex; flex-direction:column; gap:14px; }
+  .pb-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .pb-tag{ font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; padding:5px 10px; border-radius:99px; font-weight:700; }
+  .pb-tag.inner{ background:rgba(231,201,143,.12); color:var(--gold); border:1px solid rgba(231,201,143,.3); }
+  .pb-tag.vault{ background:rgba(226,226,226,.1); color:var(--ink); border:1px solid rgba(226,226,226,.25); }
+  .pb-tag.exec{ background:rgba(52,211,153,.1); color:var(--emerald); border:1px solid rgba(52,211,153,.3); }
+  .pb-title{ font-size:20px; font-weight:500; margin:2px 0; }
+  .pb-summary{ font-size:13px; color:var(--ink-dim); line-height:1.6; flex-grow:1; }
+  .pb-meta{ display:flex; justify-content:space-between; align-items:center; font-size:11px; color:var(--ink-faint); border-top:1px solid rgba(76,69,70,.3); padding-top:14px; }
+  .save-btn{ background:none; border:none; color:var(--ink-faint); cursor:pointer; padding:2px; }
+  .save-btn.saved{ color:var(--gold); }
+
+  /* ---------- inner circle ---------- */
+  .ic-tabs{ display:flex; gap:8px; }
+  .ic-tabs button{ padding:9px 16px; border-radius:8px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; font-family:inherit; border:1px solid rgba(76,69,70,.4); background:rgba(27,27,27,.6); color:var(--ink-dim); }
+  .ic-tabs button.active{ background:var(--ink); color:var(--bg); font-weight:700; }
+  .members-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:26px; margin:30px 0 50px; }
+  @media (max-width:820px){ .members-grid{ grid-template-columns:1fr; } }
+  .member-card{ border-radius:14px; padding:28px; display:flex; flex-direction:column; gap:18px; }
+  .member-head{ display:flex; gap:16px; align-items:flex-start; }
+  .avatar{ width:60px; height:60px; border-radius:50%; object-fit:cover; border:1px solid rgba(226,226,226,.2); flex-shrink:0; background:#333; }
+  .m-name{ font-size:16px; font-weight:600; display:flex; align-items:center; gap:6px; }
+  .m-role{ font-size:12.5px; color:var(--ink-dim); margin-top:2px; }
+  .m-loc{ font-size:11px; color:var(--ink-faint); margin-top:6px; }
+  .member-stats{ display:grid; grid-template-columns:1fr 1fr; gap:12px; border-top:1px solid rgba(76,69,70,.3); border-bottom:1px solid rgba(76,69,70,.3); padding:14px 0; }
+  .mstat-label{ font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); font-weight:700; }
+  .mstat-val{ font-size:12.5px; margin-top:4px; }
+  .connect-btn{ align-self:flex-start; padding:9px 18px; border-radius:6px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:600; cursor:pointer; border:1px solid rgba(226,226,226,.3); background:transparent; color:var(--ink); font-family:inherit; transition:all .2s ease; }
+  .connect-btn:hover{ background:rgba(226,226,226,.1); }
+  .connect-btn.done{ background:rgba(52,211,153,.12); border-color:rgba(52,211,153,.4); color:var(--emerald); cursor:default; }
+
+  .events-grid{ display:grid; grid-template-columns:1fr; gap:20px; margin:30px 0 50px; }
+  .event-card{ border-radius:14px; padding:26px; display:grid; grid-template-columns:1fr auto; gap:20px; align-items:center; }
+  @media (max-width:720px){ .event-card{ grid-template-columns:1fr; } }
+  .event-type{ font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  .event-title{ font-size:19px; font-weight:500; margin:6px 0; }
+  .event-meta{ display:flex; gap:18px; flex-wrap:wrap; font-size:12px; color:var(--ink-dim); margin-bottom:8px; }
+  .event-meta span{ display:flex; align-items:center; gap:5px; }
+  .event-desc{ font-size:12.5px; color:var(--ink-dim); line-height:1.6; max-width:560px; }
+  .capacity-bar{ width:100%; height:4px; background:rgba(255,255,255,.08); border-radius:4px; margin-top:10px; overflow:hidden; }
+  .capacity-fill{ height:100%; background:var(--gold); }
+  .rsvp-btn{ padding:12px 22px; border-radius:6px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; cursor:pointer; white-space:nowrap; font-family:inherit; }
+
+  /* ---------- footer ---------- */
+  footer{ border-top:1px solid rgba(226,226,226,.1); padding:34px 0; background:var(--bg-deep); text-align:center; font-size:12px; color:var(--ink-faint); position:relative; z-index:1; }
+  .foot-inner{ max-width:1280px; margin:0 auto; padding:0 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+  .foot-links{ display:flex; gap:26px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; flex-wrap:wrap; justify-content:center; }
+  .foot-links button{ background:none; border:none; color:var(--ink-faint); cursor:pointer; font-family:inherit; }
+  .foot-links button:hover{ color:var(--ink); }
+
+  /* ---------- modals ---------- */
+  .modal-overlay{ position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.85); backdrop-filter:blur(8px); }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{ max-width:640px; width:100%; border-radius:14px; padding:32px; position:relative; max-height:88vh; overflow-y:auto; background:#1c1c1c; border:1px solid rgba(226,226,226,.18); }
+  .modal-close{ position:absolute; top:22px; right:24px; background:none; border:none; color:var(--ink-faint); font-size:20px; cursor:pointer; }
+  .modal-close:hover{ color:var(--ink); }
+  .modal-header{ margin-bottom:20px; }
+  .modal-eyebrow{ font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-faint); font-weight:700; }
+  .modal-title{ font-size:24px; margin-top:4px; font-weight:500; }
+
+  .checklist-item{ padding:16px; border-radius:8px; border:1px solid rgba(76,69,70,.4); background:rgba(27,27,27,.5); display:flex; gap:14px; align-items:flex-start; cursor:pointer; margin-bottom:12px; transition:all .2s ease; }
+  .checklist-item.done{ border-color:rgba(52,211,153,.4); background:rgba(6,78,59,.15); }
+  .check-box{ width:20px; height:20px; border-radius:5px; border:1px solid var(--ink-faint); flex-shrink:0; display:flex; align-items:center; justify-content:center; margin-top:2px; font-size:13px; }
+  .checklist-item.done .check-box{ background:var(--emerald); border-color:var(--emerald); color:#000; }
+  .checklist-item h5{ margin:0; font-size:13.5px; font-weight:600; }
+  .checklist-item p{ margin:3px 0 0; font-size:11.5px; color:var(--ink-faint); }
+
+  /* concierge chat modal */
+  .chat-modal{ max-width:640px; width:100%; height:650px; display:flex; flex-direction:column; border-radius:14px; overflow:hidden; background:#1c1c1c; border:1px solid rgba(226,226,226,.2); }
+  .chat-head{ padding:20px 24px; border-bottom:1px solid rgba(226,226,226,.12); display:flex; align-items:center; justify-content:space-between; background:rgba(19,19,19,.85); }
+  .chat-head-left{ display:flex; align-items:center; gap:12px; }
+  .sparkle-badge{ width:32px; height:32px; border-radius:50%; background:rgba(231,201,143,.1); border:1px solid rgba(231,201,143,.3); display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:15px; }
+  .chat-title{ font-size:17px; font-weight:500; }
+  .chat-sub{ font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); font-weight:700; margin-top:2px; }
+  .chat-body{ flex:1; overflow-y:auto; padding:22px 24px; display:flex; flex-direction:column; gap:16px; }
+  .chat-msg{ display:flex; gap:10px; align-items:flex-start; }
+  .chat-msg.user{ flex-direction:row-reverse; }
+  .chat-avatar{ width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; }
+  .chat-avatar.bot{ background:#1b1b1b; border:1px solid rgba(226,226,226,.2); color:var(--gold); }
+  .chat-avatar.user{ background:var(--ink); color:#000; }
+  .chat-bubble{ max-width:82%; border-radius:10px; padding:13px 15px; font-size:12.5px; line-height:1.6; }
+  .chat-bubble.bot{ background:rgba(27,27,27,.9); border:1px solid rgba(76,69,70,.4); font-weight:300; white-space:pre-wrap; }
+  .chat-bubble.user{ background:var(--ink); color:#000; font-weight:500; }
+  .chat-time{ font-size:9px; opacity:.55; margin-top:6px; text-align:right; }
+  .chat-quick{ padding:10px 24px; border-top:1px solid rgba(76,69,70,.3); display:flex; gap:8px; overflow-x:auto; background:rgba(19,19,19,.5); }
+  .chat-quick button{ padding:7px 12px; border-radius:6px; background:#1b1b1b; border:1px solid rgba(76,69,70,.4); color:var(--ink-dim); font-size:10px; white-space:nowrap; cursor:pointer; font-family:inherit; }
+  .chat-quick button:hover{ color:var(--ink); border-color:rgba(226,226,226,.4); }
+  .chat-input-row{ padding:16px; border-top:1px solid rgba(226,226,226,.12); display:flex; gap:10px; align-items:center; background:#131313; }
+  .chat-input-row input{ flex:1; background:#1b1b1b; border:1px solid rgba(76,69,70,.5); border-radius:6px; padding:11px 14px; color:var(--ink); font-size:12.5px; outline:none; font-family:inherit; }
+  .chat-input-row input:focus{ border-color:var(--ink); }
+  .chat-send{ display:flex; align-items:center; gap:6px; padding:11px 18px; border-radius:3px; font-size:11px; text-transform:uppercase; letter-spacing:.1em; font-weight:700; }
+  .typing{ display:flex; align-items:center; gap:10px; font-size:11.5px; color:var(--ink-faint); }
+  .spin{ animation:spin 1s linear infinite; display:inline-block; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  ::-webkit-scrollbar{ width:8px; height:8px; }
+  ::-webkit-scrollbar-thumb{ background:rgba(226,226,226,.15); border-radius:4px; }
+  ::-webkit-scrollbar-track{ background:transparent; }
+</style>
+</head>
+<body>
+
+<div class="ambient-glow"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="header-inner">
+    <div class="brand" onclick="goView('calibration')">
+      <div class="brand-icon"><span class="msym">verified</span></div>
+      <div>
+        <span class="brand-title serif">OBSIDIAN RESERVE</span>
+        <span class="brand-sub">Entrepreneur's Launchpad</span>
+      </div>
+    </div>
+
+    <nav class="mainnav">
+      <button data-view="calibration" onclick="goView('calibration')"><span class="msym" style="font-size:15px">explore</span>Calibration</button>
+      <button data-view="dashboard" onclick="goView('dashboard')"><span class="msym" style="font-size:15px">dashboard</span>Dashboard</button>
+      <button data-view="vault" onclick="goView('vault')"><span class="msym" style="font-size:15px">menu_book</span>Venture Vault</button>
+      <button data-view="inner-circle" onclick="goView('inner-circle')"><span class="msym" style="font-size:15px">group</span>Inner Circle</button>
+    </nav>
+
+    <div class="header-right">
+      <div class="status-pill"><span class="status-dot"></span>Inner Circle Verified</div>
+      <button class="concierge-btn btn-ghost" onclick="openConcierge()"><span class="msym" style="font-size:16px;color:var(--gold)">auto_awesome</span><span class="hide-sm">AI Concierge</span></button>
+    </div>
+  </div>
+
+  <div class="mobilenav">
+    <button data-view="calibration" onclick="goView('calibration')"><span class="msym" style="font-size:18px">explore</span>Calibration</button>
+    <button data-view="dashboard" onclick="goView('dashboard')"><span class="msym" style="font-size:18px">dashboard</span>Dashboard</button>
+    <button data-view="vault" onclick="goView('vault')"><span class="msym" style="font-size:18px">menu_book</span>Vault</button>
+    <button data-view="inner-circle" onclick="goView('inner-circle')"><span class="msym" style="font-size:18px">group</span>Circle</button>
+  </div>
+</header>
+
+<!-- ===================== CALIBRATION VIEW ===================== -->
+<section id="view-calibration" class="view active">
+  <div class="stage">
+    <div class="badge-circle glow-badge"><span class="msym">check_circle</span></div>
+    <h1 class="hero serif">Calibration Complete.</h1>
+    <p class="hero-sub">Your venture trajectory is now synchronized. Full access to the Venture Vault and Strategy Playbooks has been unlocked.</p>
+
+    <div class="bento">
+      <div class="glass-card card-milestone">
+        <span class="eyebrow">Next Strategic Milestone</span>
+        <h3 class="serif">Market Validation</h3>
+        <p>Initiate phase one protocols. Access tailored frameworks designed to pressure-test your core assumptions against real-world data points within the high-net-worth ecosystem.</p>
+        <div class="divider"></div>
+        <div class="milestone-foot">
+          <div class="time-tag"><span class="msym">schedule</span>Estimated time: 48 Hours</div>
+          <button class="link-arrow" onclick="openProtocolModal()"><span>Initiate Protocol</span><span class="arrow">→</span></button>
+        </div>
+      </div>
+      <div class="glass-card card-welcome">
+        <span class="msym" style="font-size:30px;color:var(--ink-faint);margin-bottom:14px">workspace_premium</span>
+        <h4 class="serif">Welcome to the Inner Circle</h4>
+        <p>You are now operating within an exclusive network of high-caliber founders. Discretion, execution, and extreme ownership are the baseline expectations here.</p>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn-primary" onclick="goView('dashboard')">Enter Dashboard</button>
+      <button class="btn-secondary" onclick="goView('vault')">Explore the Vault</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DASHBOARD VIEW ===================== -->
+<section id="view-dashboard" class="view">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head-row">
+        <div>
+          <span class="eyebrow">Executive Dashboard</span>
+          <h1 class="serif">Venture Trajectory Engine</h1>
+          <p class="lede">Monitor real-time calibration metrics, run assumption stress tests, and execute strategic milestones.</p>
+        </div>
+        <div class="glass-card" style="border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:12px;">
+          <span class="msym" style="color:var(--emerald)">verified_user</span>
+          <div>
+            <div style="font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.1em;font-weight:700;">Overall Trajectory</div>
+            <div style="font-size:14px;font-weight:600;">ON TARGET (88/100)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="glass-card metric-card">
+        <div class="metric-top"><span class="metric-label">Implied Valuation</span><span class="msym up" style="font-size:18px">trending_up</span></div>
+        <div class="metric-val serif">$18.5M</div>
+        <div class="metric-delta up">+23% post-calibration</div>
+      </div>
+      <div class="glass-card metric-card">
+        <div class="metric-top"><span class="metric-label">ARR Velocity</span><span class="msym warn" style="font-size:18px">bar_chart</span></div>
+        <div class="metric-val serif">$1.8M</div>
+        <div class="metric-delta neu">Target: $2.4M by Q4</div>
+      </div>
+      <div class="glass-card metric-card">
+        <div class="metric-top"><span class="metric-label">Syndicate Strength</span><span class="msym" style="font-size:18px;color:var(--gold)">bolt</span></div>
+        <div class="metric-val serif">94/100</div>
+        <div class="metric-delta up">Top 6% percentile</div>
+      </div>
+      <div class="glass-card metric-card">
+        <div class="metric-top"><span class="metric-label">Active Milestone</span><span class="msym neu" style="font-size:18px">timelapse</span></div>
+        <div class="metric-val serif">Phase 1</div>
+        <div class="metric-delta neu">35% complete</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 class="serif" style="font-size:22px;margin-bottom:18px;">Strategic Milestones</h3>
+        <div id="milestone-list"></div>
+      </div>
+
+      <div class="glass-card" style="border-radius:14px;padding:26px;">
+        <h3 class="serif" style="font-size:20px;margin:0 0 4px;">Assumption Pressure-Tester</h3>
+        <p style="font-size:12px;color:var(--ink-faint);margin:0 0 18px;">Live AI stress-test of your venture's core thesis.</p>
+        <form class="tester" id="pressure-form" onsubmit="return runPressureTest(event)">
+          <div class="field"><label>Venture Name</label><input id="pt-venture" value="Aether Capital Tech"></div>
+          <div class="field"><label>Target Market</label><input id="pt-market" value="Single Family Offices & HNW Wealth Managers"></div>
+          <div class="field"><label>Pricing Tier (ACV)</label><input id="pt-pricing" value="$45,000 / Year ACV"></div>
+          <div class="field"><label>Core Assumption</label><textarea id="pt-assumption">HNW wealth managers will pay a 4x premium for zero-knowledge privacy and bespoke board reporting over standard SaaS tools.</textarea></div>
+          <button type="submit" class="btn-primary" id="pt-submit" style="padding:13px;">Run Pressure Test</button>
+        </form>
+        <div id="pt-result"></div>
+      </div>
+    </div>
+
+    <div class="glass-card" style="border-radius:14px;padding:30px;margin-bottom:60px;">
+      <h3 class="serif" style="font-size:22px;margin:0 0 4px;">Cap Table Calculator</h3>
+      <p style="font-size:12px;color:var(--ink-faint);margin:0 0 24px;">Model your post-money ownership structure live.</p>
+      <div class="two-col" style="margin:0;align-items:center;">
+        <div class="calc-grid">
+          <div>
+            <div class="range-row"><span>Pre-Money Valuation</span><span id="val-out" class="serif" style="color:var(--ink);font-size:14px;">$15,000,000</span></div>
+            <input type="range" id="val-slider" min="1000000" max="100000000" step="500000" value="15000000" oninput="calcCapTable()">
+          </div>
+          <div>
+            <div class="range-row"><span>Raise Amount</span><span id="raise-out" class="serif" style="color:var(--ink);font-size:14px;">$3,000,000</span></div>
+            <input type="range" id="raise-slider" min="100000" max="30000000" step="100000" value="3000000" oninput="calcCapTable()">
+          </div>
+          <div>
+            <div class="range-row"><span>Option Pool</span><span id="pool-out" class="serif" style="color:var(--ink);font-size:14px;">10%</span></div>
+            <input type="range" id="pool-slider" min="0" max="30" step="1" value="10" oninput="calcCapTable()">
+          </div>
+        </div>
+        <div>
+          <div class="pie-legend">
+            <div class="pie-legend-row"><span><span class="swatch" style="background:var(--ink);"></span>Founders</span><strong id="founder-pct">—</strong></div>
+            <div class="pie-legend-row"><span><span class="swatch" style="background:var(--gold);"></span>New Investors</span><strong id="investor-pct">—</strong></div>
+            <div class="pie-legend-row"><span><span class="swatch" style="background:var(--ink-faint);"></span>Option Pool</span><strong id="pool-pct">—</strong></div>
+          </div>
+          <div class="divider"></div>
+          <div class="range-row"><span>Post-Money Valuation</span><strong id="postmoney-out" style="color:var(--ink)">—</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VAULT VIEW ===================== -->
+<section id="view-vault" class="view">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head-row">
+        <div>
+          <span class="eyebrow">Institutional Knowledge Base</span>
+          <h1 class="serif">The Venture Vault</h1>
+          <p class="lede">Exclusive tactical playbooks, governance frameworks, and capital structuring guides authored by sovereign capital leaders.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.1em;font-weight:700;">Saved:</span>
+          <span id="saved-count" style="padding:5px 12px;background:var(--panel);border:1px solid rgba(226,226,226,.2);border-radius:99px;font-size:12px;font-weight:600;">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <div class="cat-tabs" id="cat-tabs"></div>
+      <div class="search-box"><span class="msym">search</span><input id="vault-search" placeholder="Search playbooks, authors..." oninput="renderVault()"></div>
+    </div>
+
+    <div class="vault-grid" id="vault-grid"></div>
+  </div>
+</section>
+
+<!-- ===================== INNER CIRCLE VIEW ===================== -->
+<section id="view-inner-circle" class="view">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head-row">
+        <div>
+          <span class="eyebrow">Confidential Founder Ecosystem</span>
+          <h1 class="serif">The Inner Circle</h1>
+          <p class="lede">Operating network of high-caliber founders, family office principals, and private syndicate partners.</p>
+        </div>
+        <div class="ic-tabs">
+          <button id="tab-network" class="active" onclick="setICTab('network')">Founder Directory</button>
+          <button id="tab-briefings" onclick="setICTab('briefings')">Private Briefings</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ic-network">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:26px 0 4px;flex-wrap:wrap;gap:10px;">
+        <h3 class="serif" style="font-size:20px;margin:0;">Verified Members</h3>
+        <span style="font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.1em;font-weight:700;">Strict Confidentiality Charter Active</span>
+      </div>
+      <div class="members-grid" id="members-grid"></div>
+    </div>
+
+    <div id="ic-briefings" style="display:none;">
+      <h3 class="serif" style="font-size:20px;margin:26px 0 4px;">Upcoming Private Briefings</h3>
+      <div class="events-grid" id="events-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="foot-inner">
+    <div><span class="serif" style="font-size:14px;letter-spacing:.05em;">OBSIDIAN RESERVE</span> • Entrepreneur's Launchpad</div>
+    <div class="foot-links">
+      <button onclick="goView('calibration')">Calibration</button>
+      <button onclick="goView('dashboard')">Dashboard</button>
+      <button onclick="goView('vault')">Venture Vault</button>
+      <button onclick="goView('inner-circle')">Inner Circle</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== PROTOCOL MODAL ===================== -->
+<div class="modal-overlay" id="protocol-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('protocol-modal')">✕</button>
+    <div class="modal-header">
+      <span class="modal-eyebrow">Phase One Protocol</span>
+      <h3 class="modal-title serif">Market Validation Checklist</h3>
+    </div>
+    <p style="font-size:12px;color:var(--ink-dim);line-height:1.6;margin-bottom:20px;">Complete these three high-net-worth validation tasks to synchronize your trajectory metrics with institutional Syndicate partners:</p>
+    <div id="protocol-steps"></div>
+    <div style="display:flex;gap:14px;margin-top:10px;">
+      <button class="btn-primary" style="flex:1;" onclick="closeModal('protocol-modal'); goView('dashboard');">Open Dashboard Tester</button>
+      <button class="btn-secondary" onclick="closeModal('protocol-modal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PLAYBOOK DETAIL MODAL ===================== -->
+<div class="modal-overlay" id="playbook-modal">
+  <div class="modal-box" id="playbook-modal-body" style="max-width:720px;"></div>
+</div>
+
+<!-- ===================== AI CONCIERGE MODAL ===================== -->
+<div class="modal-overlay" id="concierge-modal">
+  <div class="chat-modal">
+    <div class="chat-head">
+      <div class="chat-head-left">
+        <div class="sparkle-badge"><span class="msym" style="font-size:17px">auto_awesome</span></div>
+        <div>
+          <div class="chat-title serif">Strategy Concierge AI</div>
+          <div class="chat-sub">Executive Protocol Mode</div>
+        </div>
+      </div>
+      <button class="modal-close" style="position:static;" onclick="closeModal('concierge-modal')">✕</button>
+    </div>
+    <div class="chat-body" id="chat-body"></div>
+    <div class="chat-quick" id="chat-quick"></div>
+    <div class="chat-input-row">
+      <input id="chat-input" placeholder="Ask the Strategy Concierge for advice..." onkeydown="if(event.key==='Enter') sendConciergeMessage()">
+      <button class="btn-primary chat-send" id="chat-send-btn" onclick="sendConciergeMessage()">Send <span class="msym" style="font-size:15px">send</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== DATA ===================== */
+const MILESTONES = [
+  { id:'m1', title:'Venture Calibration', phase:'Phase 0', status:'completed', progress:100, description:'Initial positioning, capital structure review, and trajectory synchronization complete.' },
+  { id:'m2', title:'Market Validation', phase:'Phase 1', status:'active', progress:35, description:'Pressure-test your core assumptions against real-world data points within the HNW ecosystem.' },
+  { id:'m3', title:'HNW Advisory Setup', phase:'Phase 2', status:'locked', progress:0, description:'Form a strategic advisory board comprising family office leaders and domain experts.' },
+  { id:'m4', title:'Institutional Syndicate', phase:'Phase 3', status:'locked', progress:0, description:'Structure and launch your strategic capital raise with lead institutional syndicates.' }
+];
+
+const PLAYBOOKS = [
+  { id:'pb-1', title:'0 to $10M ARR Execution Protocol', category:'Scale & Operations', readTime:'12 min', summary:'The operational blueprint for high-margin B2B and private ecosystem ventures scaling from zero to eight-figure ARR.', author:'Alexander Sterling', authorTitle:'Managing Partner, Sovereign Capital', level:'inner', keyTakeaways:['High ACV pricing creates instant margin cushion for direct executive selling','Target CAC payback under 6 months via warm syndicate intros','Strict 90-day execution sprints with zero feature bloat'], sections:[{heading:'1. The High-Net-Worth Positioning Matrix', content:'When serving high-caliber markets, underpricing signals inferior quality. Price your offering at 3x-5x typical SaaS entry points and wrap it with high-touch advisory governance.'},{heading:'2. The Direct Founder Distribution Channel', content:'In early scaling, the founder is the primary distribution engine. Do not delegate sales until you have closed 15 consecutive deals using a standardized narrative.'}] },
+  { id:'pb-2', title:'HNW Investor Syndicate Pitching & Defense', category:'Fundraising', readTime:'15 min', summary:'How to structure pitch narratives, defend valuation multiples, and secure non-dilutive co-investments from single family offices.', author:'Victoria Vance', authorTitle:'Founder & Managing Director, Vance Private Office', level:'vault', keyTakeaways:['Family offices prioritize downside protection and durable moats over hype','Structure SAFE notes with customized MFN and side letter clauses','Leverage advisory commitments to anchor syndicate lead terms'], sections:[{heading:'1. De-risking the Investment Thesis', content:'Institutional private wealth investors care about capital preservation first and outsized return second. Highlight unit economic durability and defensive IP.'}] },
+  { id:'pb-3', title:'Board Room Governance & Anti-Dilution Defense', category:'Governance', readTime:'10 min', summary:'Navigating lead investor board control, protective provisions, and maintaining founder ownership through Series B.', author:'Julian Thorne', authorTitle:'Senior Counsel, Thorne & Partners', level:'exec', keyTakeaways:['Maintain 2:1 founder-to-investor board ratio in early rounds','Avoid aggressive liquidation preferences above 1x non-participating','Implement dual-class voting structures prior to institutional scale'], sections:[{heading:'1. Board Charter Construction', content:'Establish clear board reserves for major strategic decisions while keeping day-to-day operational velocity unencumbered.'}] },
+  { id:'pb-4', title:'Global Wealth & Multi-Jurisdictional Tax Structuring', category:'Wealth & Tax', readTime:'18 min', summary:'Strategic tax efficiency, holding company architecture, and international asset protection for tech and venture founders.', author:'Helena Rostov', authorTitle:'Head of Global Tax Strategy, Zurich Reserve', level:'inner', keyTakeaways:['QSBS (Section 1202) optimization strategies for US founders','Dual-tier holding company setup for international IP licensing','Estate planning structures ahead of major liquidity events'], sections:[{heading:'1. Pre-Liquidity Planning', content:'Tax planning must commence 24 months prior to an anticipated M&A or IPO exit to maximize tax-free capital retention.'}] }
+];
+
+const MEMBERS = [
+  { name:'Marcus Sterling', title:'Founder & CEO', company:'Aether Robotics', stage:'Series A ($18M Raised)', sector:'Autonomous Systems & AI', location:'San Francisco & Zurich', avatar:'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80', status:'Lead Investor Available', milestone:'Closed $12M Commercial LOIs' },
+  { name:'Elena Rostova', title:'Managing Director', company:'Quantum Wealth Tech', stage:'Seed ($4.5M Raised)', sector:'Fintech & Private Banking', location:'London & Geneva', avatar:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80', status:'Syndicate Member', milestone:'Achieved $2.4M ARR' },
+  { name:'Harrison Vance', title:'Co-Founder & CTO', company:'Sovereign Compute', stage:'Series B ($45M Raised)', sector:'Deep Tech & Infrastructure', location:'Austin & Singapore', avatar:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80', status:'Advisory Board Leader', milestone:'Expanded into EU Defense Market' },
+  { name:'Camilla Dubois', title:'Founder', company:'Luxe Bio-Intelligence', stage:'Pre-Series A', sector:'Longevity & Health Tech', location:'Paris & Monaco', avatar:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80', status:'Co-Investment Active', milestone:'Granted 3 Core Patents' }
+];
+
+const EVENTS = [
+  { title:'Monaco Private Capital & Yacht Club Dinner', location:'Hôtel de Paris, Monaco', date:'September 18, 2026', type:'Private Dinner', limit:18, confirmed:14, description:'An off-the-record gathering of 18 high-net-worth founders and single family office directors discussing global venture trends and liquidity positioning.' },
+  { title:'Davos Strategic Founders Roundtable', location:'Davos Platz, Switzerland', date:'October 24, 2026', type:'Strategy Roundtable', limit:25, confirmed:21, description:'Executive roundtable focused on sovereign AI compute, international capital flows, and regulatory defense for unicorn-stage founders.' },
+  { title:'Aspen Founder Retreat & Liquidity Summit', location:'The Little Nell, Aspen CO', date:'November 12–14, 2026', type:'Annual Retreat', limit:30, confirmed:26, description:'Three days of confidential strategy sessions, alpine skiing, and private syndicate co-investment matchmaking.' }
+];
+
+/* ===================== STATE ===================== */
+let state = {
+  view: 'calibration',
+  protocolDone: [false,false,false],
+  savedPlaybooks: new Set(),
+  vaultCategory: 'All',
+  registeredEvents: new Set(),
+  connected: new Set(),
+  icTab: 'network',
+  chatHistory: []
+};
+
+/* ===================== NAV ===================== */
+function goView(v){
+  state.view = v;
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('nav.mainnav button, .mobilenav button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.view===v);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+
+/* ===================== PROTOCOL MODAL ===================== */
+const protocolSteps = [
+  {title:'Pressure-Test Market Assumptions', desc:'Run your CAC and ACV parameters through the AI Pressure-Tester.'},
+  {title:'Conduct 5 Executive Briefings', desc:'Validate core value proposition with high-net-worth target clients.'},
+  {title:'Draft Non-Binding Term Stack', desc:'Secure initial buyer intent commitments using Vault templates.'}
+];
+function openProtocolModal(){
+  const c = document.getElementById('protocol-steps');
+  c.innerHTML = protocolSteps.map((s,i)=>`
+    <div class="checklist-item ${state.protocolDone[i]?'done':''}" onclick="toggleProtocolStep(${i})">
+      <div class="check-box">${state.protocolDone[i]?'✓':''}</div>
+      <div><h5>${s.title}</h5><p>${s.desc}</p></div>
+    </div>`).join('');
+  openModal('protocol-modal');
+}
+function toggleProtocolStep(i){ state.protocolDone[i] = !state.protocolDone[i]; openProtocolModal(); }
+
+/* ===================== DASHBOARD: MILESTONES ===================== */
+function renderMilestones(){
+  const icons = {completed:'check', active:'bolt', locked:'lock'};
+  document.getElementById('milestone-list').innerHTML = MILESTONES.map(m=>`
+    <div class="glass-card milestone-row">
+      <div class="m-status ${m.status}"><span class="msym" style="font-size:16px">${icons[m.status]}</span></div>
+      <div class="m-body">
+        <div class="mtitle">${m.title}</div>
+        <div class="mphase">${m.phase} · ${m.description}</div>
+        <div class="m-progress-bar"><div class="m-progress-fill" style="width:${m.progress}%"></div></div>
+      </div>
+      <div class="m-pct">${m.progress}%</div>
+    </div>`).join('');
+}
+
+/* ===================== DASHBOARD: PRESSURE TESTER (live Claude call) ===================== */
+async function runPressureTest(e){
+  e.preventDefault();
+  const btn = document.getElementById('pt-submit');
+  const resultBox = document.getElementById('pt-result');
+  btn.disabled = true;
+  btn.textContent = 'Analyzing...';
+  resultBox.innerHTML = `<div class="typing" style="margin-top:18px;"><span class="msym spin" style="font-size:16px;color:var(--gold)">progress_activity</span>Running institutional-grade assumption analysis...</div>`;
+
+  const venture = document.getElementById('pt-venture').value;
+  const market = document.getElementById('pt-market').value;
+  const pricing = document.getElementById('pt-pricing').value;
+  const assumption = document.getElementById('pt-assumption').value;
+
+  const prompt = `You are the "Obsidian Reserve" institutional venture pressure-tester, used by elite startup founders. Given the venture details below, respond ONLY with a JSON object (no markdown fences, no preamble) with this exact shape:
+{"score": <integer 0-100>, "verdict": "<one punchy sentence verdict>", "strengths": ["...", "..."], "risks": ["...", "..."], "actionProtocols": ["...", "..."]}
+Keep each string under 20 words, confident, high-end institutional tone. 2-3 items per array.
+
+Venture Name: ${venture}
+Target Market: ${market}
+Pricing Tier: ${pricing}
+Core Assumption: ${assumption}`;
+
+  try{
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await response.json();
+    let text = data.content.map(b=>b.text||'').join('').trim();
+    text = text.replace(/```json|```/g,'').trim();
+    const result = JSON.parse(text);
+    renderPressureResult(result);
+  }catch(err){
+    console.error(err);
+    resultBox.innerHTML = `<div style="margin-top:18px;font-size:12px;color:var(--ink-faint);">Unable to reach the strategy engine — please retry momentarily.</div>`;
+  }finally{
+    btn.disabled = false;
+    btn.textContent = 'Run Pressure Test';
+  }
+}
+function renderPressureResult(r){
+  document.getElementById('pt-result').innerHTML = `
+    <div class="glass-card result-box">
+      <div class="score-ring">
+        <div class="score-num serif" style="color:${r.score>=70?'#34d399':r.score>=40?'#e7c98f':'#f87171'}">${r.score}</div>
+        <div class="verdict">${r.verdict}</div>
+      </div>
+      <div class="eyebrow" style="margin-bottom:6px;">Strengths</div>
+      <ul class="result-list strengths">${r.strengths.map(s=>`<li>${s}</li>`).join('')}</ul>
+      <div class="eyebrow" style="margin-bottom:6px;">Risks</div>
+      <ul class="result-list risks">${r.risks.map(s=>`<li>${s}</li>`).join('')}</ul>
+      <div class="eyebrow" style="margin-bottom:6px;">Action Protocols</div>
+      <ul class="result-list">${r.actionProtocols.map(s=>`<li>${s}</li>`).join('')}</ul>
+    </div>`;
+}
+
+/* ===================== DASHBOARD: CAP TABLE CALC ===================== */
+function fmt(n){ return '$'+Number(n).toLocaleString('en-US'); }
+function calcCapTable(){
+  const val = Number(document.getElementById('val-slider').value);
+  const raise = Number(document.getElementById('raise-slider').value);
+  const pool = Number(document.getElementById('pool-slider').value);
+  document.getElementById('val-out').textContent = fmt(val);
+  document.getElementById('raise-out').textContent = fmt(raise);
+  document.getElementById('pool-out').textContent = pool+'%';
+
+  const postMoney = val + raise;
+  const investorPct = (raise/postMoney*100);
+  const founderPct = 100 - investorPct - pool;
+
+  document.getElementById('founder-pct').textContent = founderPct.toFixed(1)+'%';
+  document.getElementById('investor-pct').textContent = investorPct.toFixed(1)+'%';
+  document.getElementById('pool-pct').textContent = pool.toFixed(1)+'%';
+  document.getElementById('postmoney-out').textContent = fmt(postMoney);
+}
+
+/* ===================== VAULT ===================== */
+const categories = ['All','Scale & Operations','Fundraising','Governance','Wealth & Tax'];
+function renderCatTabs(){
+  document.getElementById('cat-tabs').innerHTML = categories.map(c=>
+    `<button class="${state.vaultCategory===c?'active':''}" onclick="setVaultCat('${c}')">${c}</button>`).join('');
+}
+function setVaultCat(c){ state.vaultCategory=c; renderCatTabs(); renderVault(); }
+
+function renderVault(){
+  const q = document.getElementById('vault-search').value.toLowerCase();
+  const filtered = PLAYBOOKS.filter(p=>{
+    const matchesQ = p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.author.toLowerCase().includes(q);
+    const matchesCat = state.vaultCategory==='All' || p.category===state.vaultCategory;
+    return matchesQ && matchesCat;
+  });
+  const tagClass = {inner:'inner', vault:'vault', exec:'exec'};
+  const tagLabel = {inner:'Inner Circle', vault:'Vault Exclusive', exec:'Executive Access'};
+  document.getElementById('vault-grid').innerHTML = filtered.map(p=>`
+    <div class="glass-card pb-card" onclick="openPlaybook('${p.id}')">
+      <div class="pb-top">
+        <span class="pb-tag ${tagClass[p.level]}">${tagLabel[p.level]}</span>
+        <button class="save-btn ${state.savedPlaybooks.has(p.id)?'saved':''}" onclick="event.stopPropagation(); toggleSave('${p.id}')"><span class="msym" style="font-size:19px">bookmark</span></button>
+      </div>
+      <div class="pb-title serif">${p.title}</div>
+      <div class="pb-summary">${p.summary}</div>
+      <div class="pb-meta"><span>${p.author}</span><span>${p.readTime} read</span></div>
+    </div>`).join('') || `<p style="color:var(--ink-faint);font-size:13px;">No playbooks match your search.</p>`;
+  document.getElementById('saved-count').textContent = state.savedPlaybooks.size;
+}
+function toggleSave(id){ state.savedPlaybooks.has(id) ? state.savedPlaybooks.delete(id) : state.savedPlaybooks.add(id); renderVault(); }
+function openPlaybook(id){
+  const p = PLAYBOOKS.find(x=>x.id===id);
+  document.getElementById('playbook-modal-body').innerHTML = `
+    <button class="modal-close" onclick="closeModal('playbook-modal')">✕</button>
+    <div class="modal-header">
+      <span class="modal-eyebrow">${p.category} · ${p.readTime} read</span>
+      <h3 class="modal-title serif">${p.title}</h3>
+      <p style="font-size:12px;color:var(--ink-faint);margin-top:8px;">By ${p.author} — ${p.authorTitle}</p>
+    </div>
+    <div class="eyebrow" style="margin-bottom:8px;">Key Takeaways</div>
+    <ul class="result-list strengths" style="margin-bottom:20px;">${p.keyTakeaways.map(k=>`<li>${k}</li>`).join('')}</ul>
+    ${p.sections.map(s=>`<div style="margin-bottom:16px;"><h5 class="serif" style="font-size:15px;margin:0 0 6px;">${s.heading}</h5><p style="font-size:12.5px;color:var(--ink-dim);line-height:1.7;">${s.content}</p></div>`).join('')}
+    <button class="btn-primary" style="width:100%;margin-top:6px;" onclick="closeModal('playbook-modal'); openConciergeWithPrompt('Give me a deeper strategic breakdown of: ${p.title.replace(/'/g,"")}')">Ask Concierge to Go Deeper</button>
+  `;
+  openModal('playbook-modal');
+}
+
+/* ===================== INNER CIRCLE ===================== */
+function setICTab(t){
+  state.icTab = t;
+  document.getElementById('tab-network').classList.toggle('active', t==='network');
+  document.getElementById('tab-briefings').classList.toggle('active', t==='briefings');
+  document.getElementById('ic-network').style.display = t==='network' ? 'block' : 'none';
+  document.getElementById('ic-briefings').style.display = t==='briefings' ? 'block' : 'none';
+}
+function renderMembers(){
+  document.getElementById('members-grid').innerHTML = MEMBERS.map((m,i)=>`
+    <div class="glass-card member-card">
+      <div class="member-head">
+        <img class="avatar" src="${m.avatar}" alt="${m.name}">
+        <div>
+          <div class="m-name">${m.name} <span class="msym" style="font-size:14px;color:var(--emerald)">verified</span></div>
+          <div class="m-role">${m.title}, ${m.company}</div>
+          <div class="m-loc">${m.location}</div>
+        </div>
+      </div>
+      <div class="member-stats">
+        <div><div class="mstat-label">Stage</div><div class="mstat-val">${m.stage}</div></div>
+        <div><div class="mstat-label">Sector</div><div class="mstat-val">${m.sector}</div></div>
+        <div><div class="mstat-label">Syndicate Status</div><div class="mstat-val">${m.status}</div></div>
+        <div><div class="mstat-label">Recent Milestone</div><div class="mstat-val">${m.milestone}</div></div>
+      </div>
+      <button class="connect-btn ${state.connected.has(i)?'done':''}" onclick="connectMember(${i})">${state.connected.has(i)?'✓ Request Sent':'Request Introduction'}</button>
+    </div>`).join('');
+}
+function connectMember(i){ state.connected.add(i); renderMembers(); }
+
+function renderEvents(){
+  document.getElementById('events-grid').innerHTML = EVENTS.map((e,i)=>{
+    const pct = Math.round(e.confirmed/e.limit*100);
+    const isRSVP = state.registeredEvents.has(i);
+    return `
+    <div class="glass-card event-card">
+      <div>
+        <div class="event-type">${e.type}</div>
+        <div class="event-title serif">${e.title}</div>
+        <div class="event-meta">
+          <span><span class="msym" style="font-size:15px">location_on</span>${e.location}</span>
+          <span><span class="msym" style="font-size:15px">calendar_month</span>${e.date}</span>
+          <span><span class="msym" style="font-size:15px">group</span>${e.confirmed}/${e.limit} confirmed</span>
+        </div>
+        <div class="event-desc">${e.description}</div>
+        <div class="capacity-bar"><div class="capacity-fill" style="width:${pct}%"></div></div>
+      </div>
+      <button class="rsvp-btn ${isRSVP?'btn-ghost':'btn-primary'}" onclick="toggleRSVP(${i})">${isRSVP?'✓ Registered':'Request Seat'}</button>
+    </div>`;
+  }).join('');
+}
+function toggleRSVP(i){ state.registeredEvents.has(i) ? state.registeredEvents.delete(i) : state.registeredEvents.add(i); renderEvents(); }
+
+/* ===================== AI CONCIERGE (live Claude call) ===================== */
+const quickPrompts = [
+  'How do I maintain 2:1 board control during Series A?',
+  'Draft a 1-page HNW investor syndicate memo.',
+  'What unit economics benchmarks do SFOs mandate?',
+  'Tactics to de-risk pricing resistance for $50k ACV.'
+];
+function openConcierge(){
+  if(state.chatHistory.length===0){
+    state.chatHistory.push({sender:'concierge', text:"Greetings. I am the Obsidian Reserve Strategy Concierge, synchronized with your venture trajectory and institutional playbooks.\\n\\nHow may I assist your strategy, fundraising narrative, or execution protocols today?", time:'Just now'});
+  }
+  renderChat();
+  document.getElementById('chat-quick').innerHTML = quickPrompts.map(q=>`<button onclick="quickSend('${q.replace(/'/g,"\\'")}')">+ ${q}</button>`).join('');
+  openModal('concierge-modal');
+}
+function openConciergeWithPrompt(p){ openConcierge(); setTimeout(()=>sendConciergeMessage(p), 200); }
+function quickSend(q){ sendConciergeMessage(q); }
+
+function renderChat(){
+  const body = document.getElementById('chat-body');
+  body.innerHTML = state.chatHistory.map(m=>`
+    <div class="chat-msg ${m.sender==='user'?'user':''}">
+      <div class="chat-avatar ${m.sender}"><span class="msym" style="font-size:14px">${m.sender==='user'?'person':'auto_awesome'}</span></div>
+      <div class="chat-bubble ${m.sender==='user'?'user':'bot'}">${m.text}<div class="chat-time">${m.time}</div></div>
+    </div>`).join('');
+  body.scrollTop = body.scrollHeight;
+}
+
+async function sendConciergeMessage(preset){
+  const input = document.getElementById('chat-input');
+  const text = preset || input.value;
+  if(!text.trim()) return;
+  input.value = '';
+  state.chatHistory.push({sender:'user', text, time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});
+  renderChat();
+
+  const body = document.getElementById('chat-body');
+  const typingEl = document.createElement('div');
+  typingEl.className = 'typing';
+  typingEl.style.padding = '4px 0 4px 36px';
+  typingEl.innerHTML = `<span class="msym spin" style="font-size:15px;color:var(--gold)">progress_activity</span>Analyzing venture trajectory & formulating strategy briefing...`;
+  body.appendChild(typingEl);
+  body.scrollTop = body.scrollHeight;
+
+  const sysContext = `You are the Obsidian Reserve Strategy Concierge, an elite AI advisor inside a luxury venture-launchpad platform for high-caliber startup founders. Venture context: Phase 1 - Market Validation, implied valuation $18.5M, syndicate strength 94/100. Answer with confident, high-end institutional tone. Use markdown-free plain text, moderate length (under 180 words), practical and specific.`;
+
+  try{
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        messages: [
+          { role:"user", content: sysContext + "\\n\\nFounder question: " + text }
+        ]
+      })
+    });
+    const data = await response.json();
+    const replyText = data.content.map(b=>b.text||'').join('').trim() || 'Strategy briefing complete.';
+    typingEl.remove();
+    state.chatHistory.push({sender:'concierge', text:replyText, time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});
+  }catch(err){
+    console.error(err);
+    typingEl.remove();
+    state.chatHistory.push({sender:'concierge', text:'Unable to connect to strategy advisory engine. Please retry momentarily.', time:'Just now'});
+  }
+  renderChat();
+}
+
+/* ===================== INIT ===================== */
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click', e=>{ if(e.target===m) m.classList.remove('open'); });
+});
+
+renderMilestones();
+renderCatTabs();
+renderVault();
+renderMembers();
+renderEvents();
+calcCapTable();
+goView('calibration');
+</script>
+</body>
+</html>
